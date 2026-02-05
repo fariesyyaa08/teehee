@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For You ❤️</title>
+
+<style>
+  * {
+    box-sizing: border-box;
+  }
+
+  body {
+    margin: 0;
+    height: 100vh;
+    background: linear-gradient(135deg, #f3cad9, #f09fba);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-family: "Courier New", monospace;
+    overflow: hidden;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  /* Floating hearts */
+  .heart {
+    position: absolute;
+    color: rgba(242, 29, 93, 0.751);
+    animation: float 8s linear infinite;
+    pointer-events: none;
+  }
+
+  @keyframes float {
+    0% { transform: translateY(100vh); opacity: 0; }
+    10% { opacity: 1; }
+    100% { transform: translateY(-10vh); opacity: 0; }
+  }
+
+  .wrapper {
+    text-align: center;
+    width: 100%;
+    max-width: 320px;
+    padding: 10px;
+  }
+
+  .hint {
+    margin-top: 15px;
+    color: #ff4d6d;
+    font-size: 14px;
+  }
+
+  /* Envelope */
+  .envelope {
+    width: 100%;
+    height: 180px;
+    background: #ffb6c1;
+    position: relative;
+    border-radius: 8px;
+    cursor: pointer;
+    overflow: hidden;
+  }
+
+  .envelope::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    border-left: 50% solid transparent;
+    border-right: 50% solid transparent;
+    border-top: 90px solid #ff8fab;
+    transform-origin: top;
+    transition: transform 0.8s ease;
+    z-index: 3;
+  }
+
+  .envelope.open::before {
+    transform: rotateX(180deg);
+  }
+
+  /* Letter */
+  .letter {
+    position: absolute;
+    bottom: -200px;
+    left: 10px;
+    width: calc(100% - 20px);
+    height: 200px;
+    background: white;
+    border-radius: 6px;
+    padding: 14px;
+    z-index: 2;
+    opacity: 0;
+    transition: bottom 1s ease, opacity 1s ease;
+    overflow-y: auto;
+    -webkit-overflow-scrolling: touch;
+    text-align: left;
+    font-size: 14px;
+    color: #444;
+  }
+
+  .envelope.open .letter {
+    bottom: 15px;
+    opacity: 1;
+  }
+
+  .letter h3 {
+    margin: 0 0 8px 0;
+    color: #ff4d6d;
+    text-align: center;
+    font-size: 16px;
+  }
+
+  /* Small screens */
+  @media (max-height: 600px) {
+    .letter {
+      height: 170px;
+    }
+  }
+</style>
+</head>
+<body>
+
+<!-- BACKGROUND MUSIC -->
+<audio id="bgMusic" src="music1.mp3"></audio>
+
+<div class="wrapper">
+  <div class="envelope" id="envelope" onclick="openLetter()">
+    <div class="letter">
+      <h3>for you!!</h3>
+      <div id="typedText"></div>
+    </div>
+  </div>
+  <div class="hint">Tap the envelope 💌</div>
+</div>
+
+<script>
+  const text = `
+HIIIIIIII. I FINISHED ITTTT!!!
+
+okay, since youre here, just to let you know,
+AWWWWHHH THANKYOUU SO MUCH FOR THE CONFESSION. 
+IT WAS ADORABLEE, no one ever did that before.
+ i starred it btw, hehe.
+
+ i created this for fun actually, but since its working,
+ why not right? soo, this is for you! i tak pernah buat 
+ dekat siapa siapa sebelum ni. youre the first guy ever.
+ does that makes you the special one? well, who knows??? 
+
+ i almost forgot, pleaseee take care of yourself, okay?
+ theres people who cares about you, maybe me? teehee.
+ jangan pendam okay? im here for you btw, and your friends 
+ also ada dengan you. dont do any self harm, youre hurting
+ yourself for no reason. i ada kawan macam tu juga, and benda tu
+ tak ubah apa apa pun dalam life dia. see? its pointless, useless,
+ childish. god loves you, thats why he created you.
+
+ also, jangan skipped your meals! thats very bad. 
+ breakfast, lunch, tea time and dinner. 
+ kalau hilang selera pun, makan sikit okay?
+ minum pun okay dah. just jangan biar perut kosong.
+ do well in your academic also, jangan main main.
+ spm is important. for your future, to make your
+ parents proud. study awal, jangan last minute.
+ but, jangan push sangat. steady je. your mental 
+ health is way more important dari study, tapi
+ balance kan dua tu, okay? jangan abaikan mana mana
+ pun. 
+
+ last but not least, im not a fan of writing
+ such a longgg paragraph, tapi i buat ni untuk
+ appreciate apa yang you send haritu. and um, 
+ yeah. thankyou again. btw, lets get to known
+ each other more, okay? who knowsss, maybe
+ this is a fate or not, but whatever.
+
+<3
+`;
+
+  let index = 0;
+  let started = false;
+
+  function typeText() {
+    if (index < text.length) {
+      document.getElementById("typedText").innerHTML +=
+        text.charAt(index) === "\n" ? "<br>" : text.charAt(index);
+      index++;
+      setTimeout(typeText, 40);
+    }
+  }
+
+  function openLetter() {
+    if (started) return;
+    started = true;
+
+    document.getElementById("envelope").classList.add("open");
+
+    const music = document.getElementById("bgMusic");
+    music.volume = 1.5;
+    music.play();
+
+    setTimeout(typeText, 900);
+  }
+
+  // Floating hearts
+  setInterval(() => {
+    const heart = document.createElement("div");
+    heart.className = "heart";
+    heart.innerHTML = "❤";
+    heart.style.left = Math.random() * 100 + "vw";
+    heart.style.fontSize = Math.random() * 18 + 12 + "px";
+    document.body.appendChild(heart);
+    setTimeout(() => heart.remove(), 8000);
+  }, 600);
+</script>
+
+</body>
+</html>
